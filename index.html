@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>YE TERA KHEL — Gaming Tournaments</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">YT</span><span>YE TERA <b>KHEL</b></span></div>
+    <nav><a href="#home">Home</a><a href="#games">Games</a><a href="#tournaments">Tournaments</a></nav>
+    <button class="login" onclick="openLogin()">Login</button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <div class="pill">⚡ INDIA'S GAMING TOURNAMENT HUB</div>
+        <h1>Khelo. <em>Jeeto.</em><br>Apna game dikhao.</h1>
+        <p>BGMI, Free Fire, Ludo, Carrom aur aur bhi games ke tournaments — ek jagah.</p>
+        <div class="hero-actions">
+          <button class="primary" onclick="document.querySelector('#tournaments').scrollIntoView({behavior:'smooth'})">Explore Tournaments <span>→</span></button>
+          <button class="ghost" onclick="openLogin()">Join Now</button>
+        </div>
+        <div class="stats">
+          <div><strong>50+</strong><span>Matches</span></div>
+          <div><strong>₹50K+</strong><span>Prize Pool</span></div>
+          <div><strong>4</strong><span>Games</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="live"><span></span> LIVE TOURNAMENTS</div>
+        <div class="match-card">
+          <div class="match-head"><span>🎮 BGMI</span><b>Tonight • 8:30 PM</b></div>
+          <h3>YE TERA KHEL — Squad Clash</h3>
+          <div class="match-meta"><span>👥 Squad</span><span>🎟 ₹49</span><span>🏆 ₹5,000</span></div>
+          <button class="card-btn" onclick="showTournament('BGMI Squad Clash')">View Tournament</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" class="section">
+      <div class="section-title"><div><span class="eyebrow">CHOOSE YOUR GAME</span><h2>Games</h2></div></div>
+      <div class="game-grid">
+        <button class="game active" onclick="filterGame('All',this)"><span>🎮</span><b>All Games</b></button>
+        <button class="game" onclick="filterGame('BGMI',this)"><span>🔫</span><b>BGMI</b></button>
+        <button class="game" onclick="filterGame('Free Fire',this)"><span>🔥</span><b>Free Fire</b></button>
+        <button class="game" onclick="filterGame('Ludo',this)"><span>🎲</span><b>Ludo</b></button>
+        <button class="game" onclick="filterGame('Carrom',this)"><span>🎯</span><b>Carrom</b></button>
+      </div>
+    </section>
+
+    <section id="tournaments" class="section">
+      <div class="section-title">
+        <div><span class="eyebrow">PLAY & WIN</span><h2>Tournaments</h2></div>
+        <select id="feeFilter" onchange="renderTournaments()"><option value="all">All tournaments</option><option value="free">Free entry</option><option value="paid">Paid entry</option></select>
+      </div>
+      <div id="tournamentGrid" class="tournament-grid"></div>
+    </section>
+
+    <section class="wallet">
+      <div><div class="wallet-icon">₹</div><div><span class="eyebrow">YOUR ACCOUNT</span><h2>Wallet & winnings</h2><p>Track entries, rewards and withdrawal history from your account.</p></div></div>
+      <button class="primary" onclick="openLogin()">Open Wallet</button>
+    </section>
+  </main>
+
+  <footer><b>YE TERA KHEL</b><span>Play responsibly • Tournament rules apply</span></footer>
+
+  <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal()">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
