@@ -1,0 +1,7 @@
+{
+  "name": "pvai-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PVAI login-first AI workspace",
+  "scripts": {"start": "uvicorn server:app --host 0.0.0.0 --port 8000"}
+}
